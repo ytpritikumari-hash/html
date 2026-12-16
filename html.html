@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+     
+  <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 10px;
+        }
+
+        a {
+            color: darkblue;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+    </style>
+
+</head>
+<body>
+    
+    <div class="container">
+        <h2>HTML Formatting Tags</h2>
+
+    <!-- 1 to 10 -->
+    <b>1. Bold Text</b><br>
+    <strong>2. Important Text</strong><br>
+    <i>3. Italic Text</i><br>
+    <em>4. Emphasized Text</em><br>
+    <u>5. Underlined Text</u><br>
+    <mark>6. Highlighted Text</mark><br>
+    <small>7. Small Text</small><br>
+    <del>8. Deleted Text</del><br>
+    <ins>9. Inserted Text</ins><br>
+    <s>10. Old Information</s><br>
+
+    <!-- 11 to 19 -->
+    H<sub>11. 2</sub>O<br>
+    x<sup>12. 2</sup><br>
+    <code>13. print("Hello")</code><br>
+
+    <pre>14. Hello
+    World</pre>
+
+    <kbd>15. Ctrl + S</kbd><br>
+    <samp>16. Program Output</samp><br>
+    <var>17. x</var><br>
+    <bdi>18. Avkash123</bdi><br>
+    <bdo dir="rtl">19. Hello World</bdo><br>
+
+    <!-- 20 to 29 -->
+    <abbr title="HyperText Markup Language">20. HTML</abbr><br>
+    <cite>21. My Book</cite><br>
+    <q>22. Practice makes perfect.</q>
+
+    <blockquote>
+        23. Learning HTML takes practice.
+    </blockquote>
+
+    <address>
+        24. Contact: example@email.com
+    </address>
+
+    <p><dfn>25. HTML</dfn> is a markup language.</p>
+
+    <time datetime="2026-10-27">26. October 27, 2026</time><br>
+
+    <p>27. Super<wbr>califragilistic</p>
+
+    28. First line<br>Second line
+
+    <hr>
+
+    29. Content after divider
+
+    <!-- 30 to 34: Obsolete tags -->
+    <big>30. Big Text</big><br>
+    <strike>31. Strike Text</strike><br>
+    <tt>32. Monospace Text</tt><br>
+    <font color="red" size="5">33. Font Tag</font><br>
+    <center>34. Centered Text</center>
+
+    
+    
+
+    <h1 style="color: blue; text-align: center;">
+        My Website
+    </h1>
+
+    <p style="color: green; font-size: 25px;">
+        I am learning HTML.
+    </p>
+
+    <p style="font-family: Arial;">
+        This is Arial Font.
+    </p>
+
+    <p style="font-weight: bold;">
+        This is Bold Text.
+    </p>
+
+    <p style="font-style: italic;">
+        This is Italic Text.
+    </p>
+
+    <p style="background-color: yellow;">
+        This text has a background.
+    </p>
+
+    <p style="text-transform: uppercase;">
+        welcome to my website
+    </p>
+
+    
+
+    <h1>Welcome to My Website</h1>
+
+    <p>Hello! I am learning HTML and CSS.</p>
+
+    <img src="photo.jpg" alt="My Photo">
+
+    <br><br>
+
+    <a href="https://www.google.com" target="_blank">
+        Visit Google
+    </a>
+
+    <br><br>
+
+    <button>Click Me</button>
+    
+
+
+    <h2>HTML Input Types</h2>
+
+    Text: <input type="text" placeholder="Enter name">
+    <br><br>
+
+    Password: <input type="password" placeholder="Enter password">
+    <br><br>
+
+    Email: <input type="email" placeholder="Enter email">
+    <br><br>
+
+    Number: <input type="number" placeholder="Enter age">
+    <br><br>
+
+    Phone: <input type="tel" placeholder="Enter phone">
+    <br><br>
+
+    Website: <input type="url" placeholder="Enter website">
+    <br><br>
+
+    Search: <input type="search" placeholder="Search here">
+    <br><br>
+
+    Date: <input type="date">
+    <br><br>
+
+    Time: <input type="time">
+    <br><br>
+
+    Date and Time: <input type="datetime-local">
+    <br><br>
+
+    Month: <input type="month">
+    <br><br>
+
+    Week: <input type="week">
+    <br><br>
+
+    Gender:
+    <input type="radio" name="gender" value="male"> Male
+    <input type="radio" name="gender" value="female"> Female
+    <br><br>
+
+    Hobbies:
+    <input type="checkbox" name="hobby" value="reading"> Reading
+    <input type="checkbox" name="hobby" value="music"> Music
+    <br><br>
+
+    File: <input type="file">
+    <br><br>
+
+    Color: <input type="color">
+    <br><br>
+
+    Range: <input type="range" min="0" max="100">
+    <br><br>
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+    <input type="button" value="Click Me">
+    <h2>Registration Form</h2>
+
+    <form>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"
+               placeholder="Enter your name" required>
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email" required>
+        <br><br>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age"
+               min="1" max="100">
+        <br><br>
+
+        <button type="submit">Submit Form</button>
+        <button type="reset">Reset Form</button>
+    </form>
+    
+
+    <h1 style="text-align: center;">My Photo Gallery</h1>
+
+    <div style="text-align: center;">
+
+        <img src="images.jpg"
+             alt="My Photo"
+             style="width: 300px;
+                    height: auto;
+                    border: 3px solid blue;
+                    border-radius: 10px;">
+
+        <p>This is my photo.</p>
+
+    </div>
+    <video width="400" height="250" controls poster="images.jpg">
+    <source src="nothing is perfect.mp4" type="video/mp4">
+</video>
+<style>
+a {
+    color: blue;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+a:hover {
+    color: red;
+    text-decoration: underline;
+}
+</style>
+<h2>Courses</h2>
+
+<ul>
+    <li>Programming
+        <ol>
+            <li>C</li>
+            <li>Java</li>
+            <li>Python</li>
+        </ol>
+    </li>
+
+    <li>Web Development
+        <ol>
+            <li>HTML</li>
+            <li>CSS</li>
+        </ol>
+    </li>
+</ul>
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: skyblue;
+}
+
+tr:nth-child(even) {
+    background-color: lightgray;
+}
+</style>
+</head>
+<body>
+
+<h2>Student Table</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Marks</th>
+    </tr>
+    <tr>
+        <td>Rahul</td>
+        <td>BCA</td>
+        <td>85</td>
+    </tr>
+    <tr>
+        <td>Aman</td>
+        <td>BCA</td>
+        <td>90</td>
+    </tr>
+</table>
+
+<a href="https://www.google.com">Open Google</a>
+<h1>My Media Page</h1>
+
+<h2>My Video</h2>
+<video width="350" controls>
+    <source src="video.mp4" type="video/mp4">
+</video>
+
+<h2>My Audio</h2>
+<audio controls>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+<body>
+
+<header>
+    <h1>My Website</h1>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+</nav>
+
+<main>
+    <section id="home">
+        <h2>Home</h2>
+        <p>Welcome to my website.</p>
+    </section>
+
+    <article>
+        <h2>My First Article</h2>
+        <p>This is my article.</p>
+    </article>
+
+    <aside>
+        <p>Related information</p>
+    </aside>
+</main>
+
+<footer>
+    <p>Copyright 2026</p>
+</footer>
+
+
+    <marquee behavior="alternate" direction="right" scrollamount="10" scrolldelayed="200"><div >
+       <img src="you.jpg"alt>
+    </div></marquee>
+   <frameset cols="25%,25%,25%,25%">
+    <frame src="home.html">
+    <frame src="pahali.html">
+    <frame src="tisri.html">
+    <frame scr="dusri.html">
+   </frameset>
+
+ </div>
+ 
+</body>
+</html>

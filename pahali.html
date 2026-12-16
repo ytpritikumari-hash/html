@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>My Webpage</h2>
+
+<iframe
+    src="html.html"
+    width="400"
+    height="250"
+    title="Another webpage">
+</iframe>
+<h2>My Webpage</h2>
+
+<iframe
+    src="dusri.html"
+    width="400"
+    height="250"
+    title="Another webpage">
+</iframe>
+<h2>My Webpage</h2>
+
+<iframe
+    src="home.html"
+    width="400"
+    height="250"
+    title="Another webpage">
+</iframe>
+
+
+
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reptile Interactive Cursor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .title {
+            position: fixed;
+            top: 30px;
+            width: 100%;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            pointer-events: none;
+        }
+
+        .title span {
+            color: #9cff00;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="title">
+        <span>Reptile</span> Interactive Cursor
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Mouse position
+        let mouse = {
+            x: canvas.width / 2,
+            y: canvas.height / 2
+        };
+
+        document.addEventListener("mousemove", function(e) {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        // Reptile settings
+        const segments = 45;
+        const distance = 10;
+
+        let body = [];
+
+        // Create body
+        for (let i = 0; i < segments; i++) {
+            body.push({
+                x: mouse.x,
+                y: mouse.y,
+                angle: 0
+            });
+        }
+
+        function update() {
+
+            // First segment follows mouse
+            body[0].x += (mouse.x - body[0].x) * 0.25;
+            body[0].y += (mouse.y - body[0].y) * 0.25;
+
+            // Other segments follow previous segment
+            for (let i = 1; i < body.length; i++) {
+
+                let dx = body[i - 1].x - body[i].x;
+                let dy = body[i - 1].y - body[i].y;
+
+                let angle = Math.atan2(dy, dx);
+
+                body[i].angle = angle;
+
+                let targetX =
+                    body[i - 1].x - Math.cos(angle) * distance;
+
+                let targetY =
+                    body[i - 1].y - Math.sin(angle) * distance;
+
+                body[i].x += (targetX - body[i].x) * 0.35;
+                body[i].y += (targetY - body[i].y) * 0.35;
+            }
+        }
+
+
+        function drawSegment(part, index) {
+
+            let size = 8 - (index / segments) * 4;
+
+            ctx.save();
+
+            ctx.translate(part.x, part.y);
+            ctx.rotate(part.angle);
+
+            // Body segment
+            ctx.beginPath();
+
+            ctx.arc(
+                0,
+                0,
+                size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.strokeStyle = "#777";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+
+            // Small legs
+            if (index > 2 && index < segments - 3) {
+
+                ctx.beginPath();
+
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -18);
+
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, 18);
+
+                ctx.strokeStyle = "#777";
+                ctx.lineWidth = 1;
+
+                ctx.stroke();
+
+                // Leg tips
+                ctx.beginPath();
+
+                ctx.arc(0, -18, 2, 0, Math.PI * 2);
+                ctx.arc(0, 18, 2, 0, Math.PI * 2);
+
+                ctx.fillStyle = "#aaa";
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+
+        function drawHead() {
+
+            let head = body[0];
+
+            ctx.save();
+
+            ctx.translate(head.x, head.y);
+            ctx.rotate(head.angle);
+
+            // Head
+            ctx.beginPath();
+            ctx.arc(0, 0, 8, 0, Math.PI * 2);
+
+            ctx.strokeStyle = "#aaa";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+
+            // Antennas
+            ctx.beginPath();
+
+            ctx.moveTo(4, -3);
+            ctx.lineTo(15, -10);
+
+            ctx.moveTo(4, 3);
+            ctx.lineTo(15, 10);
+
+            ctx.strokeStyle = "#aaa";
+            ctx.stroke();
+
+            // Eyes
+            ctx.fillStyle = "#fff";
+
+            ctx.beginPath();
+            ctx.arc(5, -3, 1.5, 0, Math.PI * 2);
+            ctx.arc(5, 3, 1.5, 0, Math.PI * 2);
+
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+
+        function animate() {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            update();
+
+            // Draw tail first
+            for (let i = body.length - 1; i >= 0; i--) {
+                drawSegment(body[i], i);
+            }
+
+            drawHead();
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+
+        // Resize
+        window.addEventListener("resize", function() {
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+        });
+
+    </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insect Cursor</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #050505;
+        overflow: hidden;
+        cursor: none;
+    }
+
+    canvas {
+        display: block;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let mouse = {
+    x: canvas.width / 2,
+    y: canvas.height / 2
+};
+
+document.addEventListener("mousemove", e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+});
+
+const COUNT = 55;
+const GAP = 8;
+
+let insect = [];
+
+for (let i = 0; i < COUNT; i++) {
+    insect.push({
+        x: mouse.x,
+        y: mouse.y,
+        angle: 0
+    });
+}
+
+
+// ----------------------------
+// BODY MOVEMENT
+// ----------------------------
+
+function update() {
+
+    // Head follows mouse
+    insect[0].x += (mouse.x - insect[0].x) * 0.22;
+    insect[0].y += (mouse.y - insect[0].y) * 0.22;
+
+    for (let i = 1; i < COUNT; i++) {
+
+        let previous = insect[i - 1];
+        let current = insect[i];
+
+        let dx = previous.x - current.x;
+        let dy = previous.y - current.y;
+
+        let angle = Math.atan2(dy, dx);
+
+        current.angle = angle;
+
+        let targetX =
+            previous.x - Math.cos(angle) * GAP;
+
+        let targetY =
+            previous.y - Math.sin(angle) * GAP;
+
+        current.x += (targetX - current.x) * 0.55;
+        current.y += (targetY - current.y) * 0.55;
+    }
+}
+
+
+// ----------------------------
+// DRAW BODY
+// ----------------------------
+
+function drawBody() {
+
+    for (let i = COUNT - 1; i >= 0; i--) {
+
+        let p = insect[i];
+
+        let size = 7 - i * 0.07;
+
+        if (size < 2)
+            size = 2;
+
+        ctx.save();
+
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+
+        // Body segment
+        ctx.beginPath();
+
+        ctx.ellipse(
+            0,
+            0,
+            size * 1.4,
+            size,
+            0,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.strokeStyle = "#999";
+        ctx.lineWidth = 1.3;
+
+        ctx.stroke();
+
+
+        // Body center line
+        ctx.beginPath();
+
+        ctx.moveTo(-size, 0);
+        ctx.lineTo(size, 0);
+
+        ctx.strokeStyle = "#444";
+        ctx.lineWidth = 1;
+
+        ctx.stroke();
+
+
+        // ----------------
+        // LEGS
+        // ----------------
+
+        if (i > 2 && i < COUNT - 2) {
+
+            let legLength = 12 + Math.sin(i * 0.8) * 3;
+
+            // Upper leg
+            ctx.beginPath();
+
+            ctx.moveTo(0, -2);
+
+            ctx.lineTo(
+                size * 0.5,
+                -legLength
+            );
+
+            ctx.lineTo(
+                size * 1.8,
+                -legLength - 4
+            );
+
+            ctx.strokeStyle = "#777";
+            ctx.lineWidth = 1;
+
+            ctx.stroke();
+
+
+            // Lower leg
+            ctx.beginPath();
+
+            ctx.moveTo(0, 2);
+
+            ctx.lineTo(
+                size * 0.5,
+                legLength
+            );
+
+            ctx.lineTo(
+                size * 1.8,
+                legLength + 4
+            );
+
+            ctx.stroke();
+
+        }
+
+        ctx.restore();
+    }
+}
+
+
+// ----------------------------
+// HEAD
+// ----------------------------
+
+function drawHead() {
+
+    let h = insect[0];
+
+    ctx.save();
+
+    ctx.translate(h.x, h.y);
+    ctx.rotate(h.angle);
+
+
+    // Head
+    ctx.beginPath();
+
+    ctx.ellipse(
+        3,
+        0,
+        9,
+        7,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.strokeStyle = "#aaa";
+    ctx.lineWidth = 1.5;
+
+    ctx.stroke();
+
+
+    // Eyes
+    ctx.fillStyle = "#ddd";
+
+    ctx.beginPath();
+    ctx.arc(5, -4, 2, 0, Math.PI * 2);
+    ctx.arc(5, 4, 2, 0, Math.PI * 2);
+
+    ctx.fill();
+
+
+    // ----------------
+    // ANTENNAE
+    // ----------------
+
+    ctx.beginPath();
+
+    ctx.moveTo(5, -4);
+    ctx.quadraticCurveTo(
+        15,
+        -15,
+        25,
+        -18
+    );
+
+    ctx.moveTo(5, 4);
+    ctx.quadraticCurveTo(
+        15,
+        15,
+        25,
+        18
+    );
+
+    ctx.strokeStyle = "#999";
+    ctx.lineWidth = 1;
+
+    ctx.stroke();
+
+
+    // Antenna tips
+    ctx.fillStyle = "#ccc";
+
+    ctx.beginPath();
+
+    ctx.arc(25, -18, 2, 0, Math.PI * 2);
+    ctx.arc(25, 18, 2, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    ctx.restore();
+}
+
+
+// ----------------------------
+// ANIMATION
+// ----------------------------
+
+function animate() {
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    update();
+
+    drawBody();
+    drawHead();
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+
+// ----------------------------
+// RESIZE
+// ----------------------------
+
+window.addEventListener("resize", () => {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+});
+</script>
+
+</body>
+</html> -->

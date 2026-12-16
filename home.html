@@ -1,0 +1,67 @@
+<html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+    
+
+
+    <div class="container">
+        <h2>Registration Form</h2>
+        <frameset>
+        <form>
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" placeholder="Create password" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number">
+
+            <label>Date of Birth</label>
+            <input type="date">
+
+            <label>Gender</label>
+            <div class="gender">
+                <input type="radio" name="gender" id="male">
+                <label for="male">Male</label>
+
+                <input type="radio" name="gender" id="female">
+                <label for="female">Female</label>
+
+                <input type="radio" name="gender" id="other">
+                <label for="other">Other</label>
+            </div>
+
+            <label>Select Course</label>
+            <select required>
+                <option value="">Choose your course</option>
+                <option>BCA</option>
+                <option>BBA</option>
+                <option>B.Tech</option>
+                <option>MCA</option>
+            </select>
+
+            <label>Address</label>
+            <textarea rows="3" placeholder="Enter your address"></textarea>
+
+            <button><a href="you.jpg">Create Account</a>  </button>
+
+            <button type="reset" class="reset">Reset Form</button>
+
+        </form>
+        </frameset>
+    </div>
+
+</body>
+</html>
